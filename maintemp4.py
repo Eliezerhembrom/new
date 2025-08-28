@@ -174,15 +174,15 @@ class PDFViewer(FloatLayout):
         self.screenshot_mode = False
         self.pil_img = None
 
+        self.image_layer = FloatLayout(size_hint=(1, 1), pos_hint={'x': 0, 'y': 0})
+        self.add_widget(self.image_layer)
+        self.pdf_img = Image(size_hint=(None, None))
+        self.image_layer.add_widget(self.pdf_img)
+
         self.sidebar = SlideSidebar()
         self.sidebar.pos_hint = {'x': 0, 'y': 0}
         self.add_widget(self.sidebar)
         self.sidebar.search_btn.bind(on_release=self.go_to_chapter)
-
-        self.menu_btn = CircleButton()
-        self.menu_btn.pos = (12, Window.height - 72)
-        self.menu_btn.bind(on_release=self.toggle_sidebar)
-        self.add_widget(self.menu_btn)
 
         self.toolbar = BoxLayout(orientation="horizontal", size_hint=(1, None), height=56, padding=[10, 8, 10, 8],
                                  spacing=8, pos_hint={'top': 1})
@@ -197,10 +197,10 @@ class PDFViewer(FloatLayout):
         self.screenshot_toggle.bind(on_release=self.toggle_screenshot)
         self.toolbar.add_widget(self.screenshot_toggle)
 
-        self.image_layer = FloatLayout(size_hint=(1, 1), pos_hint={'x': 0, 'y': 0})
-        self.add_widget(self.image_layer)
-        self.pdf_img = Image(size_hint=(None, None))
-        self.image_layer.add_widget(self.pdf_img)
+        self.menu_btn = CircleButton()
+        self.menu_btn.pos = (12, Window.height - 72)
+        self.menu_btn.bind(on_release=self.toggle_sidebar)
+        self.add_widget(self.menu_btn)
 
         Clock.schedule_once(lambda dt: self.show_page(current_page), 0.1)
         Window.bind(on_resize=self.on_window_resize)
