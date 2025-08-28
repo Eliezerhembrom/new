@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bible PDF Reader</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="toolbar" role="banner">
+      <div class="toolbar__title">Bible Reader</div>
+      <div class="toolbar__actions">
+        <button id="screenshotToggle" class="btn btn--toggle" aria-pressed="false" title="Toggle Screenshot Mode">
+          <span class="icon" aria-hidden="true">📸</span>
+          <span class="btn__label">Screenshot</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="app">
+      <aside id="sidebar" class="sidebar" aria-hidden="true" aria-label="Book & Chapter Navigation">
+        <div class="sidebar__header">
+          <h2>Navigate</h2>
+        </div>
+        <div class="sidebar__content">
+          <label class="field">
+            <span class="field__label">Book</span>
+            <select id="bookSelect" class="select"></select>
+          </label>
+          <label class="field">
+            <span class="field__label">Chapter</span>
+            <select id="chapterSelect" class="select"></select>
+          </label>
+          <button id="goButton" class="btn btn--primary">Go</button>
+        </div>
+      </aside>
+
+      <div id="overlay" class="overlay" hidden></div>
+
+      <section id="viewer" class="viewer" aria-live="polite">
+        <img id="pageImage" alt="Bible page" />
+
+        <div id="selection" class="selection" hidden></div>
+      </section>
+
+      <button id="menuButton" class="fab" aria-expanded="false" aria-controls="sidebar" title="Toggle Navigation">
+        <span class="fab__icon" aria-hidden="true">☰</span>
+      </button>
+    </main>
+
+    <div id="previewModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+      <div class="modal__dialog">
+        <div class="modal__header">
+          <h3 id="previewTitle">Screenshot Preview</h3>
+        </div>
+        <div class="modal__content">
+          <img id="previewImage" alt="Screenshot preview" />
+        </div>
+        <div class="modal__footer">
+          <button id="saveImage" class="btn btn--primary">Save</button>
+          <button id="copyImage" class="btn">Copy</button>
+          <button id="cancelPreview" class="btn btn--ghost">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+  </html>
+
